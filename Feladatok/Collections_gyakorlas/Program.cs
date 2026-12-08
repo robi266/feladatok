@@ -144,26 +144,68 @@
             #endregion
 
             #region Masodik feladat - átlag számítás
-
+            Console.WriteLine("\nMásodik feladat: ");
             /*
              * Írd ki a gyümölcsök átlag súlyát
              */
+            int gyumolcsokSzama = gyumolcsok.Count;
+            double osszSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszSuly += gy.Suly;
+            }
+            double atlagSuly = osszSuly / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag súlya: {atlagSuly}");
+            Console.WriteLine($"A gyumolcsok átlag súlya: {Math.Round(atlagSuly, 2)}");
 
             /*
              * Írd ki a gyümölcsök átlag árát
              */
+            double osszAr = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszAr += gy.Ar;
+            }
+            double atlagAr = osszAr / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag ára: {atlagAr}");
+            Console.WriteLine($"A gyumolcsok átlag ára: {Math.Round(atlagAr, 2)}");
+
 
             /*
              * Írd ki a piros gyümölcsök átlag árát
              */
+            double osszpiros = 0;
+            foreach (Gyumolcs gy in gyumolcsok) 
+            {
+                if (gy.Szin == "piros") 
+                {
+                    osszpiros += gy.Ar;
+                }
+            }
+            double pirosAtlagAr = osszpiros / gyumolcsokSzama;
+            Console.WriteLine($"A piros gyumolcsok átlag ára: {pirosAtlagAr}");
+            Console.WriteLine($"A piros gyumolcsok átlag ára: {Math.Round(pirosAtlagAr, 2)}");
 
             /*
              * Írd ki azon gyümölcsök átlag súlyát, amik 1.0 súly alatt vannak
              */
+            double osszkönny = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if (gy.Suly  < 1.0)
+                {
+                    osszkönny += gy.Suly;
+                }
+            }
+            double kisAtlag = osszkönny / gyumolcsokSzama;
+            Console.WriteLine($"A kis gyumolcsok átlag ára: {kisAtlag}");
+            Console.WriteLine($"A kis gyumolcsok átlag ára: {Math.Round(kisAtlag, 2)}");
+
 
             #endregion
 
             #region Harmadik feladat - beépített metódusok
+            Console.WriteLine("\n");
 
             /*
              * Hozz létre egy új gyümölcsöt
