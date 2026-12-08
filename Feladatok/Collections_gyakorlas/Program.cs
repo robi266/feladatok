@@ -1,4 +1,6 @@
-﻿namespace Collections_gyakorlas
+﻿using System;
+
+namespace Collections_gyakorlas
 {
     internal class Program
     {
@@ -208,27 +210,83 @@
             Console.WriteLine("\n");
 
             /*
-             * Hozz létre egy új gyümölcsöt
-             * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
-             * Helyezd be a listában az utolsó előtti helyre
-             * Írd ki, mi van a 4-es indexű helyen a listában
-             */
+            * Hozz létre egy új gyümölcsöt
+            * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
+            * Helyezd be a listában az utolsó előtti helyre
+            * Írd ki, mi van a 4-es indexű helyen a listában (neve)
+            */
+            Gyumolcs kiwi = new Gyumolcs("kiwi", 0.3, "zöld", 56);
+            bool kiwiBenneVane = gyumolcsok.Contains(kiwi);
+            Console.WriteLine($"Benne van-e a kiwi: {kiwiBenneVane}");
+
+
+            gyumolcsok.Insert(gyumolcsok.Count - 2, kiwi);
+            Console.WriteLine($"Negyedik index gyümölcs neve: {gyumolcsok[4].Nev}");
+
 
             /*
-             * Hozz létre egy új gyümölcsöt
-             * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
-             * Helyezd be a listában az utolsó helyre
-             * Írd ki, mi van a 0 indexű helyen a listában
-             */
+            * Hozz létre egy új gyümölcsöt
+            * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
+            * Helyezd be a listában az utolsó helyre
+            * Írd ki, mi van a 0 indexű helyen a listában
+            /* 
+            * Helyezd be az utolsó helyre a banánt (hogy 2 banán legyena listában)
+            * Írd ki, hogy mi a banán indexe
+            */
+
+            Gyumolcs mango = new Gyumolcs("mango", 0.7, "sárga", 72);
+
+            bool mangoBenneVane = gyumolcsok.Contains(mango);
+            Console.WriteLine($"Benne van-e a kiwi: {mangoBenneVane}");
+
+
+            gyumolcsok.Insert(gyumolcsok.Count , mango);
+            Console.WriteLine($"Negyedik index gyümölcs neve: {gyumolcsok[0].Nev}");
+
+            gyumolcsok.Insert(gyumolcsok.Count , banan);
+            
+            Console.WriteLine(gyumolcsok.IndexOf(banan));
+
+            // IndexOf
+
+            /* 
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki a banánt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            */
+
+            foreach (Gyumolcs gy in gyumolcsok) 
+            {
+                Console.WriteLine(gy.Nev);
+            }
+            gyumolcsok.Remove(banan);
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                Console.WriteLine(gy.Nev);
+            }
+
+
+
+
+            // Remove
+
+            /* 
+            * Add hozzá a banánt a listához
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki az utolsó indexen lévő gyümölcsöt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            */
+
+            //RemoveAt
 
             /*
-             * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
-             * Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
-             * Helyezd az új listát a régi végére
-             * Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
-             * 
-             * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
-             */
+            * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
+            * Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
+            * Helyezd az új listát a régi végére
+            * Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
+            * 
+            * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
+            */
 
             #endregion
 
